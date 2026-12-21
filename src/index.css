@@ -21,17 +21,17 @@
 }
 
 .dark {
-  --background: #1a120e;
-  --card: #261a14;
+  --background: #000000;
+  --card: #0e0a08;
   --foreground: #faf3eb;
-  --muted: #35241b;
-  --muted-foreground: #cdb7a7;
+  --muted: #1b1410;
+  --muted-foreground: #cbb6a5;
   --primary: #e29a63;
-  --primary-foreground: #1f120a;
+  --primary-foreground: #120a05;
   --accent: #e06a43;
-  --accent-foreground: #1f120a;
+  --accent-foreground: #120a05;
   --highlight: #d2a167;
-  --border: #422e23;
+  --border: #2a201a;
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
   --success: #84cc16;
