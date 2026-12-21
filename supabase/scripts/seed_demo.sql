@@ -65,8 +65,8 @@ begin
     ('Calabresa Fatiada', v_cat_ingredientes, 'kg', true, 6.000, true),
     ('Molho de Tomate', v_cat_ingredientes, 'l', true, null, true),
     ('Presunto', v_cat_ingredientes, 'kg', true, 4.000, true),
-    ('Refrigerante 2L', v_cat_bebidas, 'lote', true, 6.000, true),
-    ('Caixa de Pizza Grande', v_cat_embalagens, 'lote', false, 25.000, true),
+    ('Refrigerante 2L', v_cat_bebidas, 'unidade', true, 6.000, true),
+    ('Caixa de Pizza Grande', v_cat_embalagens, 'unidade', false, 25.000, true),
     ('Detergente Neutro', v_cat_limpeza, 'l', false, null, true)
   on conflict ((lower(trim(name)))) where active = true do nothing;
 
@@ -116,12 +116,12 @@ begin
   insert into public.stock_entries (product_id, quantity_initial, quantity_remaining, unit_cost, total_cost, purchased_at, expires_at, note, created_by)
   values (v_p_presunto, 4.000, 4.000, 25.0000, 100.00, ((v_today - 1)::timestamp + interval '15 hours') at time zone 'America/Sao_Paulo', v_today + 14, 'Lote novo - fechado', v_admin_id);
 
-  -- Refrigerante 2L (total final: 7 lotes | alerta: 6 lotes -> OK)
+  -- Refrigerante 2L (total final: 7 unidades | alerta: 6 unidades -> OK)
   insert into public.stock_entries (product_id, quantity_initial, quantity_remaining, unit_cost, total_cost, purchased_at, expires_at, note, created_by)
   values (v_p_refri, 12.000, 7.000, 8.0000, 96.00, ((v_today - 8)::timestamp + interval '13 hours') at time zone 'America/Sao_Paulo', v_today + 45, 'Fardos sortidos Coca/Guaraná', v_admin_id)
   returning id into v_e_refri_a;
 
-  -- Caixa de Pizza Grande (total final: 18 lotes | alerta: 25 lotes -> ESTOQUE BAIXO #2)
+  -- Caixa de Pizza Grande (total final: 18 unidades | alerta: 25 unidades -> ESTOQUE BAIXO #2)
   insert into public.stock_entries (product_id, quantity_initial, quantity_remaining, unit_cost, total_cost, purchased_at, expires_at, note, created_by)
   values (v_p_caixa, 40.000, 18.000, 2.5000, 100.00, ((v_today - 10)::timestamp + interval '16 hours') at time zone 'America/Sao_Paulo', null, 'Pacotes papelão oitavada 35cm', v_admin_id)
   returning id into v_e_caixa_a;

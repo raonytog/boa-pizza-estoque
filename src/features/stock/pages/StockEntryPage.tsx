@@ -18,6 +18,7 @@ import {
   formatUnitLabel,
   getTodaySaoPauloISO,
   parseDecimalInput,
+  type ProductUnit,
 } from '@/features/shared/lib/format';
 import { cn } from '@/features/shared/lib/utils';
 import { Alert } from '@/features/shared/components/ui/Alert';
@@ -36,7 +37,7 @@ import { Label } from '@/features/shared/components/ui/Label';
 interface EntryReceipt {
   productName: string;
   quantity: number;
-  unit: 'kg' | 'l' | 'lote';
+  unit: ProductUnit;
   totalCost: number;
   unitCost: number;
   purchasedAt: string;
@@ -174,7 +175,7 @@ export function StockEntryPage() {
       setReceipt({
         productName: selectedProduct?.product_name ?? 'Produto',
         quantity,
-        unit: selectedProduct?.unit ?? 'lote',
+        unit: selectedProduct?.unit ?? 'unidade',
         totalCost: Math.round(totalCost * 100) / 100,
         unitCost: Math.round(unitCost * 10000) / 10000,
         purchasedAt: parsed.data.purchased_at,
@@ -429,6 +430,12 @@ export function StockEntryPage() {
                   disabled={createEntry.isPending}
                   aria-invalid={Boolean(fieldErrors.quantity)}
                 />
+                {selectedProduct?.unit === 'unidade' && (
+                  <p className="rounded-lg border border-primary/25 bg-primary/5 px-3 py-2 text-xs text-foreground">
+                    Comprou em fardo/caixa? Informe o total de itens individuais (ex.: fardo com 6 =
+                    quantidade 6).
+                  </p>
+                )}
                 {fieldErrors.quantity && (
                   <p className="text-sm font-medium text-destructive" role="alert">
                     {fieldErrors.quantity}

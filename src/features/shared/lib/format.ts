@@ -55,13 +55,13 @@ export function formatBRLUnit(value: number): string {
 export function formatUnitLabel(unit: ProductUnit): string {
   if (unit === 'kg') return 'kg';
   if (unit === 'l') return 'L';
-  return 'lote';
+  return 'unidade';
 }
 
 export function formatUnitFullLabel(unit: ProductUnit): string {
   if (unit === 'kg') return 'Quilo (kg)';
   if (unit === 'l') return 'Litro (L)';
-  return 'Lote (pacote, caixa ou un.)';
+  return 'Unidade';
 }
 
 export function formatQuantity(value: number, unit: ProductUnit): string {

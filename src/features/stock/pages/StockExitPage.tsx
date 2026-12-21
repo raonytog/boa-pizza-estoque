@@ -151,7 +151,7 @@ export function StockExitPage() {
       setReceipt({
         movementIds: result.movements.map((item) => item.id),
         productName: selectedProduct?.product_name ?? 'Produto',
-        unit: selectedProduct?.unit ?? 'lote',
+        unit: selectedProduct?.unit ?? 'unidade',
         quantity: result.totalQuantity,
         totalCost: result.totalCost,
         batchesAffected: result.batchesAffected,

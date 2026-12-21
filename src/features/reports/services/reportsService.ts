@@ -62,7 +62,7 @@ export async function fetchCostBalanceReport(
       product_name: String(item.product_name ?? ''),
       category_id: String(item.category_id ?? ''),
       category_name: String(item.category_name ?? ''),
-      unit: (item.unit ?? 'lote') as ProductUnit,
+      unit: (item.unit ?? 'unidade') as ProductUnit,
       quantity_purchased: toNumber(item.quantity_purchased),
       value_purchased: toNumber(item.value_purchased),
       quantity_consumed: toNumber(item.quantity_consumed),

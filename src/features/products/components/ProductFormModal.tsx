@@ -33,7 +33,7 @@ interface ProductFormModalProps {
 const unitShortLabels: Record<ProductUnit, { title: string; subtitle: string }> = {
   kg: { title: 'kg', subtitle: 'Quilo' },
   l: { title: 'L', subtitle: 'Litro' },
-  lote: { title: 'Lote', subtitle: 'Pacote / cx / un.' },
+  unidade: { title: 'Unidade', subtitle: 'Item individual' },
 };
 
 function ProductFormBody({
@@ -223,6 +223,11 @@ function ProductFormBody({
             );
           })}
         </div>
+        {selectedUnit === 'unidade' && (
+          <p className="text-xs text-muted-foreground">
+            Para itens vendidos ou usados individualmente (ex.: garrafas, latas, embalagens).
+          </p>
+        )}
         {unitSuggestedNote && (
           <p className="text-xs font-medium text-primary">{unitSuggestedNote}</p>
         )}

@@ -110,7 +110,7 @@ export async function listStockEntries(): Promise<StockEntryWithProduct[]> {
     product_id: row.product_id,
     product_name: row.products?.name ?? 'Produto',
     category_name: row.products?.categories?.name ?? '',
-    unit: (row.products?.unit ?? 'lote') as ProductUnit,
+    unit: (row.products?.unit ?? 'unidade') as ProductUnit,
     tracks_expiry: Boolean(row.products?.tracks_expiry),
     quantity_initial: Number(row.quantity_initial),
     quantity_remaining: Number(row.quantity_remaining),

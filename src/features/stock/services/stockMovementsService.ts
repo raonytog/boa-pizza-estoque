@@ -156,7 +156,7 @@ export async function listStockMovements(
       entry_id: row.entry_id,
       product_id: row.product_id,
       product_name: row.products?.name ?? 'Produto',
-      unit: (row.products?.unit ?? 'lote') as ProductUnit,
+      unit: (row.products?.unit ?? 'unidade') as ProductUnit,
       quantity: qty,
       reason: row.reason,
       unit_cost_snapshot: unitCost,

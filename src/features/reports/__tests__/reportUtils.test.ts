@@ -30,7 +30,7 @@ const sampleProducts: CostBalanceProductRow[] = [
     product_name: 'Refrigerante 2L',
     category_id: 'c2',
     category_name: 'Bebidas',
-    unit: 'lote',
+    unit: 'unidade',
     quantity_purchased: 0,
     value_purchased: 0,
     quantity_consumed: 2,

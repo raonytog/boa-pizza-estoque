@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { parseDecimalInput, type ProductUnit } from '@/features/shared/lib/format';
 
-export const PRODUCT_UNITS: ProductUnit[] = ['kg', 'l', 'lote'];
+export const PRODUCT_UNITS: ProductUnit[] = ['kg', 'l', 'unidade'];
 
 export function suggestUnitForCategory(categoryName: string): ProductUnit | null {
   const normalized = categoryName.trim().toLowerCase();
@@ -43,7 +43,7 @@ export const productSchema = z.object({
     .min(1, 'Informe o nome do produto.')
     .max(120, 'O nome pode ter no máximo 120 caracteres.'),
   category_id: z.string().trim().min(1, 'Escolha uma categoria.'),
-  unit: z.enum(['kg', 'l', 'lote'], {
+  unit: z.enum(['kg', 'l', 'unidade'], {
     message: 'Escolha a unidade do produto.',
   }),
   tracks_expiry: z.boolean(),

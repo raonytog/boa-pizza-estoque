@@ -148,7 +148,7 @@ export async function listProductsWithStock(): Promise<ProductWithStock[]> {
     product_name: row.product_name ?? '',
     category_id: row.category_id ?? '',
     category_name: row.category_name ?? '',
-    unit: (row.unit ?? 'lote') as ProductUnit,
+    unit: (row.unit ?? 'unidade') as ProductUnit,
     tracks_expiry: Boolean(row.tracks_expiry),
     active: Boolean(row.active),
     alert_threshold: thresholdById.get(row.product_id ?? '') ?? null,

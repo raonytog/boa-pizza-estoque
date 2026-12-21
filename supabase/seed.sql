@@ -16,9 +16,9 @@ from (
     ('Queijo Mussarela', 'Ingredientes', 'kg', true, 10.000::numeric(12,3)),
     ('Farinha de Trigo Especial', 'Ingredientes', 'kg', true, 25.000::numeric(12,3)),
     ('Molho de Tomate', 'Ingredientes', 'l', true, null::numeric(12,3)),
-    ('Refrigerante 2L', 'Bebidas', 'lote', true, 6.000::numeric(12,3)),
+    ('Refrigerante 2L', 'Bebidas', 'unidade', true, 6.000::numeric(12,3)),
     ('Detergente Neutro', 'Limpeza', 'l', false, null::numeric(12,3)),
-    ('Caixa de Pizza Grande', 'Embalagens', 'lote', false, 20.000::numeric(12,3))
+    ('Caixa de Pizza Grande', 'Embalagens', 'unidade', false, 20.000::numeric(12,3))
 ) as v(name, category_name, unit, tracks_expiry, alert_threshold)
 join public.categories c on lower(trim(c.name)) = lower(trim(v.category_name))
 on conflict ((lower(trim(name)))) where active = true do nothing;

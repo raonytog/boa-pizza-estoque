@@ -107,7 +107,7 @@ async function setupPhase5Mock(page: Page) {
             product_name: 'Refrigerante 2L',
             category_id: 'cat-beb',
             category_name: 'Bebidas',
-            unit: 'lote',
+            unit: 'unidade',
             quantity_purchased: 4,
             value_purchased: 80,
             quantity_consumed: 2,

@@ -495,7 +495,7 @@ export type Database = {
     }
     Enums: {
       movement_reason: "uso" | "vencimento_descarte" | "outro"
-      product_unit: "kg" | "l" | "lote"
+      product_unit: "kg" | "l" | "unidade"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -624,7 +624,7 @@ export const Constants = {
   public: {
     Enums: {
       movement_reason: ["uso", "vencimento_descarte", "outro"],
-      product_unit: ["kg", "l", "lote"],
+      product_unit: ["kg", "l", "unidade"],
     },
   },
 } as const

@@ -13,7 +13,7 @@ interface MockProduct {
   id: string;
   name: string;
   category_id: string;
-  unit: 'kg' | 'l' | 'lote';
+  unit: 'kg' | 'l' | 'unidade';
   tracks_expiry: boolean;
   alert_threshold: number | null;
   active: boolean;
