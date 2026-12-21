@@ -45,7 +45,7 @@ npm run dev
 Use **dois projetos Supabase distintos**:
 
 - **Desenvolvimento:** `boa-pizza-estoque` (`SEU-PROJETO-DEV`, região `sa-east-1`).
-- **Produção:** crie um novo projeto (ex.: `boa-pizza-estoque-prod`, região `sa-east-1`) antes de entregar ao dono.
+- **Produção:** `boa-pizza-estoque-prod` (`SEU-PROJETO-PROD`, região `sa-east-1`) — migrations já aplicadas e banco limpo (sem dados de exemplo).
 
 Para aplicar as migrations em produção **sem Docker**, abra o **SQL Editor** do projeto de produção e execute os arquivos de `supabase/migrations/` **em ordem cronológica**:
 
