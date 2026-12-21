@@ -49,10 +49,11 @@ const themeOptions: Array<{ value: Theme; label: string; icon: typeof Sun }> = [
   { value: 'dark', label: 'Escuro', icon: Moon },
 ];
 
-const actionLabels: Record<string, { label: string; variant: 'success' | 'warning' | 'destructive' | 'muted' }> = {
+const actionLabels: Record<string, { label: string; variant: 'success' | 'warning' | 'destructive' | 'muted' | 'default' }> = {
   INSERT: { label: 'Criação', variant: 'success' },
   UPDATE: { label: 'Alteração', variant: 'warning' },
   DELETE: { label: 'Remoção', variant: 'destructive' },
+  PASSWORD_CHANGE: { label: 'Troca de senha', variant: 'default' },
 };
 
 const tableLabels: Record<string, string> = {
@@ -61,6 +62,7 @@ const tableLabels: Record<string, string> = {
   products: 'Produtos',
   stock_entries: 'Entradas (Lotes)',
   stock_movements: 'Baixas / Estornos',
+  'auth.users': 'Conta / Senha',
 };
 
 function ExpiryDaysForm({ initialDays }: { initialDays: number }) {
@@ -255,7 +257,9 @@ export function SettingsPage() {
 
   const [auditStartDate, setAuditStartDate] = useState('');
   const [auditEndDate, setAuditEndDate] = useState('');
-  const [auditAction, setAuditAction] = useState<'INSERT' | 'UPDATE' | 'DELETE' | ''>('');
+  const [auditAction, setAuditAction] = useState<
+    'INSERT' | 'UPDATE' | 'DELETE' | 'PASSWORD_CHANGE' | ''
+  >('');
   const [auditTable, setAuditTable] = useState('');
 
   const auditQuery = useAuditLogs({
@@ -372,13 +376,21 @@ export function SettingsPage() {
                 id="audit-action"
                 value={auditAction}
                 onChange={(event) =>
-                  setAuditAction(event.target.value as 'INSERT' | 'UPDATE' | 'DELETE' | '')
+                  setAuditAction(
+                    event.target.value as
+                      | 'INSERT'
+                      | 'UPDATE'
+                      | 'DELETE'
+                      | 'PASSWORD_CHANGE'
+                      | '',
+                  )
                 }
               >
                 <option value="">Todas as ações</option>
                 <option value="INSERT">Criação (INSERT)</option>
                 <option value="UPDATE">Alteração (UPDATE)</option>
                 <option value="DELETE">Remoção (DELETE)</option>
+                <option value="PASSWORD_CHANGE">Troca de senha</option>
               </Select>
             </div>
             <div className="space-y-1">
@@ -394,6 +406,7 @@ export function SettingsPage() {
                 <option value="stock_entries">Entradas (Lotes)</option>
                 <option value="stock_movements">Baixas / Estornos</option>
                 <option value="app_settings">Configurações</option>
+                <option value="auth.users">Conta / Senha</option>
               </Select>
             </div>
           </div>

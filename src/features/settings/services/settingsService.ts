@@ -6,7 +6,7 @@ export type AuditLogRow = Tables<'audit_log'>;
 export interface AuditLogFilters {
   startDate?: string; // YYYY-MM-DD
   endDate?: string; // YYYY-MM-DD
-  action?: 'INSERT' | 'UPDATE' | 'DELETE' | '';
+  action?: 'INSERT' | 'UPDATE' | 'DELETE' | 'PASSWORD_CHANGE' | '';
   tableName?: string;
 }
 

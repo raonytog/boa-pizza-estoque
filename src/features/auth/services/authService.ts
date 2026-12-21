@@ -116,11 +116,23 @@ export async function updateUserPassword(newPassword: string): Promise<void> {
     throw new Error(NOT_CONFIGURED_MESSAGE);
   }
 
-  const { error } = await supabase.auth.updateUser({
+  const { data, error } = await supabase.auth.updateUser({
     password: newPassword,
   });
 
   if (error) {
     throw new Error(mapAuthErrorMessage(error));
+  }
+
+  const userId = data.user?.id;
+  if (userId) {
+    await supabase.from('audit_log').insert({
+      user_id: userId,
+      action: 'PASSWORD_CHANGE',
+      table_name: 'auth.users',
+      record_id: userId,
+      old_data: null,
+      new_data: { event: 'password_updated' },
+    });
   }
 }
