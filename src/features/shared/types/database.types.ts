@@ -36,6 +36,25 @@ export type Database = {
         }
         Relationships: []
       }
+      authorized_users: {
+        Row: {
+          created_at: string
+          email: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       app_settings: {
         Row: {
           expiry_alert_days: number

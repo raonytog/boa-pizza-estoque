@@ -30,7 +30,7 @@ async function setupXssMock(page: Page) {
       });
     }
     if (path.endsWith('/auth/v1/logout')) return json({});
-    if (path.endsWith('/rest/v1/allowed_user')) return json({ user_id: adminId });
+    if (path.endsWith('/rest/v1/authorized_users')) return json({ user_id: adminId });
     if (path.endsWith('/rest/v1/app_settings')) return json({ expiry_alert_days: 7 });
     if (path.endsWith('/rest/v1/categories')) {
       return json([

@@ -57,7 +57,7 @@ async function setupPhase6Mock(page: Page) {
     }
 
     if (path.endsWith('/auth/v1/logout')) return json({});
-    if (path.endsWith('/rest/v1/allowed_user')) return json({ user_id: adminId });
+    if (path.endsWith('/rest/v1/authorized_users')) return json({ user_id: adminId });
 
     if (path.endsWith('/rest/v1/app_settings')) {
       if (method === 'PATCH') {

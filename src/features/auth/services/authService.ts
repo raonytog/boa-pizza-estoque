@@ -33,7 +33,7 @@ function mapAuthErrorMessage(error: { message?: string; status?: number }): stri
 
 async function isUserAllowed(): Promise<boolean> {
   const { data, error } = await supabase
-    .from('allowed_user')
+    .from('authorized_users')
     .select('user_id')
     .maybeSingle();
 

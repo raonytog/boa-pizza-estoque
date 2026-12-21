@@ -96,7 +96,7 @@ async function setupMockSupabase(page: Page) {
       return json({});
     }
 
-    if (path.endsWith('/rest/v1/allowed_user')) {
+    if (path.endsWith('/rest/v1/authorized_users')) {
       return json({ user_id: adminId });
     }
 

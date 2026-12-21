@@ -7,7 +7,7 @@
 --      - Password: senha forte com PELO MENOS 10 caracteres
 --      - Marque "Auto Confirm User"
 --
--- Depois, execute este SQL no SQL Editor do Supabase para autorizar esse usuário em allowed_user.
+-- Depois, execute este SQL no SQL Editor do Supabase para autorizar esse usuário em authorized_users.
 
 do $$
 declare
@@ -23,13 +23,13 @@ begin
     raise exception 'Usuário % não encontrado em auth.users. Crie-o primeiro em Authentication → Users.', v_admin_email;
   end if;
 
-  insert into public.allowed_user (id, user_id, email)
-  values (true, v_user_id, lower(v_admin_email))
-  on conflict (id) do update
-    set user_id = excluded.user_id,
-        email = excluded.email;
+  insert into public.authorized_users (user_id, email)
+  values (v_user_id, lower(v_admin_email))
+  on conflict (user_id) do update
+    set email = excluded.email;
 end $$;
 
 -- Verificação:
-select id, user_id, email, created_at
-from public.allowed_user;
+select user_id, email, created_at
+from public.authorized_users
+order by created_at;
