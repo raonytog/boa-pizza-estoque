@@ -1,0 +1,104 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #fdfbf6;
+  --card: #ffffff;
+  --foreground: #2b180e;
+  --muted: #f4eae0;
+  --muted-foreground: #664938;
+  --primary: #744126;
+  --primary-foreground: #fdfbf6;
+  --accent: #b84321;
+  --accent-foreground: #ffffff;
+  --highlight: #d2a167;
+  --border: #e4d5c7;
+  --destructive: #b91c1c;
+  --destructive-foreground: #ffffff;
+  --success: #3f6212;
+  --success-foreground: #ffffff;
+  --ring: #744126;
+}
+
+.dark {
+  --background: #1a120e;
+  --card: #261a14;
+  --foreground: #faf3eb;
+  --muted: #35241b;
+  --muted-foreground: #cdb7a7;
+  --primary: #e29a63;
+  --primary-foreground: #1f120a;
+  --accent: #e06a43;
+  --accent-foreground: #1f120a;
+  --highlight: #d2a167;
+  --border: #422e23;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --success: #84cc16;
+  --success-foreground: #1a2e05;
+  --ring: #e29a63;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-highlight: var(--highlight);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html,
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family:
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      Roboto,
+      'Helvetica Neue',
+      Arial,
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  html,
+  body,
+  .dark {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}

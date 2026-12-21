@@ -1,0 +1,63 @@
+name: Backup semanal do banco de produção
+
+on:
+  schedule:
+    # Todos os domingos às 06:00 UTC (03:00 horário de Brasília)
+    - cron: '0 6 * * 0'
+  workflow_dispatch:
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_PROD_DB_URL: ${{ secrets.SUPABASE_PROD_DB_URL }}
+      BACKUP_REPO: ${{ secrets.BACKUP_REPO }}
+      BACKUP_REPO_TOKEN: ${{ secrets.BACKUP_REPO_TOKEN }}
+
+    steps:
+      - name: Verificar secrets obrigatórios
+        run: |
+          if [ -z "$SUPABASE_PROD_DB_URL" ] || [ -z "$BACKUP_REPO" ] || [ -z "$BACKUP_REPO_TOKEN" ]; then
+            echo "Configure os secrets SUPABASE_PROD_DB_URL, BACKUP_REPO e BACKUP_REPO_TOKEN no repositório."
+            exit 1
+          fi
+
+      - name: Instalar PostgreSQL client 17 (pg_dump)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y curl ca-certificates gnupg
+          curl -fsSL https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo gpg --dearmor -o /usr/share/keyrings/pgdg.gpg
+          echo "deb [signed-by=/usr/share/keyrings/pgdg.gpg] http://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client-17
+
+      - name: Clonar repositório privado de backups
+        run: |
+          git clone "https://x-access-token:${BACKUP_REPO_TOKEN}@github.com/${BACKUP_REPO}.git" backup-repo
+
+      - name: Gerar dump compactado do schema public
+        run: |
+          mkdir -p backup-repo/backups
+          STAMP=$(date -u +"%Y-%m-%d")
+          FILE="backup-repo/backups/boa-pizza-prod-${STAMP}.sql.gz"
+          pg_dump "$SUPABASE_PROD_DB_URL" \
+            --schema=public \
+            --no-owner \
+            --no-privileges \
+            --clean \
+            --if-exists \
+            | gzip > "$FILE"
+          ls -lh "$FILE"
+
+      - name: Salvar backup no repositório privado
+        working-directory: backup-repo
+        run: |
+          git config user.name "boa-pizza-backup-bot"
+          git config user.email "backup-bot@users.noreply.github.com"
+          git add backups/
+          if git diff --cached --quiet; then
+            echo "Nenhuma alteração para commitar."
+            exit 0
+          fi
+          git commit -m "chore(backup): dump semanal $(date -u +%Y-%m-%d)"
+          git push origin HEAD
